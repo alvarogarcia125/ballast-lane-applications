@@ -1,0 +1,22 @@
+@if (slots().length === 0) {
+  <p class="muted">No slots for this day.</p>
+} @else {
+  <ul class="slots" role="list">
+    @for (slot of view(); track slot.startsAt) {
+      <li>
+        <button
+          type="button"
+          class="slot"
+          [class.selected]="slot.startsAt === selected()"
+          [class.taken]="!slot.open"
+          [disabled]="!selectable() || !slot.open"
+          [attr.aria-pressed]="selectable() ? slot.startsAt === selected() : null"
+          (click)="picked.emit(slot.startsAt)"
+        >
+          <span class="time">{{ slot.label }}</span>
+          <span class="state">{{ slot.open ? 'Open' : 'Taken' }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}

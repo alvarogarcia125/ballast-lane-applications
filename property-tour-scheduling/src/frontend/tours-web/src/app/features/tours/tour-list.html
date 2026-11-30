@@ -1,0 +1,67 @@
+<header class="page-head">
+  <div>
+    <h1>My tours</h1>
+    <p class="muted small">Times shown in {{ zone }}.</p>
+  </div>
+  <a class="btn primary" routerLink="/tours/new">Schedule a tour</a>
+</header>
+
+<div class="filters" role="group" aria-label="Filter by status">
+  <button type="button" class="chip" [class.active]="status() === null" (click)="filter(null)">All</button>
+  @for (s of statuses; track s) {
+    <button type="button" class="chip" [class.active]="status() === s" (click)="filter(s)">{{ s }}</button>
+  }
+</div>
+
+@if (error()) {
+  <p class="alert" role="alert">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="muted">Loading tours…</p>
+} @else if (tours().length === 0) {
+  <div class="card empty">
+    <p>No {{ status()?.toLowerCase() ?? '' }} tours yet.</p>
+    <a routerLink="/tours/new">Schedule your first tour</a>
+  </div>
+} @else {
+  <ul class="tour-list" role="list">
+    @for (tour of tours(); track tour.id) {
+      <li class="card tour" [class.final]="tour.isFinal">
+        <div class="when">
+          <span class="date">{{ date(tour.scheduledAt) }}</span>
+          <span class="time">{{ time(tour.scheduledAt) }} – {{ time(tour.endsAt) }}</span>
+        </div>
+        <div class="what">
+          <strong>{{ tour.propertyName }}</strong>
+          <span class="muted small">{{ tour.propertyAddress }}</span>
+          <span>{{ tour.prospectName }} · <a [href]="'mailto:' + tour.prospectEmail">{{ tour.prospectEmail }}</a>
+            @if (tour.prospectPhone) { · {{ tour.prospectPhone }} }</span>
+          @if (tour.notes) {
+            <span class="notes">{{ tour.notes }}</span>
+          }
+        </div>
+        <div class="side">
+          <app-status-badge [status]="tour.status" />
+          <div class="actions">
+            @if (!tour.isFinal) {
+              <a class="btn small" [routerLink]="['/tours', tour.id, 'edit']">Edit</a>
+              <button type="button" class="btn small" [disabled]="busyId() === tour.id" (click)="setStatus(tour, 'Completed')">Complete</button>
+              <button type="button" class="btn small" [disabled]="busyId() === tour.id" (click)="setStatus(tour, 'Cancelled')">Cancel</button>
+            }
+            <button type="button" class="btn small danger" [disabled]="busyId() === tour.id" (click)="pendingDelete.set(tour)">Delete</button>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+}
+
+<app-confirm-dialog
+  [open]="pendingDelete() !== null"
+  title="Delete this tour?"
+  [message]="deleteMessage()"
+  confirmLabel="Delete"
+  (confirmed)="confirmDelete()"
+  (cancelled)="pendingDelete.set(null)"
+/>

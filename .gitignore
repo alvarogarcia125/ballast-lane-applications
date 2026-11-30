@@ -55,3 +55,25 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# IDEs
+.vs/
+.idea/
+*.user
+*.suo
+.vscode/*
+!.vscode/extensions.json
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Local secrets / settings
+appsettings.*.local.json
+*.pfx
+
+# OS
+Thumbs.db
+.DS_Store

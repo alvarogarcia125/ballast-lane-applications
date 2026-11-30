@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Identity.Api</RootNamespace>
+    <UserSecretsId>identity-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tours.Application\Tours.Application.csproj" />
+    <ProjectReference Include="..\Tours.Infrastructure\Tours.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

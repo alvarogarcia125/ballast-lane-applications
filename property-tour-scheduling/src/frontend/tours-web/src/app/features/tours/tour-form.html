@@ -1,0 +1,79 @@
+<header class="page-head">
+  <h1>{{ id() ? 'Edit tour' : 'Schedule a tour' }}</h1>
+  <a routerLink="/tours">Back to my tours</a>
+</header>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <fieldset>
+    <legend>When and where</legend>
+    <div class="row">
+      <div>
+        <label for="propertyId">Property</label>
+        <select id="propertyId" formControlName="propertyId">
+          <option [ngValue]="0" disabled>Choose a property</option>
+          @for (p of properties(); track p.id) {
+            <option [ngValue]="p.id">{{ p.name }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="date" [min]="today" />
+      </div>
+    </div>
+
+    <p class="muted small">Pick an open hour ({{ zone }}, 9:00 AM – 6:00 PM).</p>
+    @if (slotsLoading()) {
+      <p class="muted">Loading slots…</p>
+    } @else if (form.controls.propertyId.value) {
+      <app-slot-picker
+        [slots]="slots()"
+        [selectable]="true"
+        [selected]="form.controls.scheduledAt.value || null"
+        [ownSlot]="originalSlot()"
+        (picked)="pick($event)"
+      />
+    }
+    @if (form.controls.scheduledAt.touched && form.controls.scheduledAt.invalid) {
+      <small class="error">Choose a time slot.</small>
+    }
+    @if (form.controls.scheduledAt.value) {
+      <p class="picked">Selected: <strong>{{ formatDate(form.controls.scheduledAt.value) }}, {{ formatTime(form.controls.scheduledAt.value) }}</strong></p>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Prospect</legend>
+    <div class="row">
+      <div>
+        <label for="prospectName">Name</label>
+        <input id="prospectName" formControlName="prospectName" autocomplete="off" />
+        @if (form.controls.prospectName.touched && form.controls.prospectName.invalid) {
+          <small class="error">Name is required.</small>
+        }
+      </div>
+      <div>
+        <label for="prospectEmail">Email</label>
+        <input id="prospectEmail" type="email" formControlName="prospectEmail" autocomplete="off" />
+        @if (form.controls.prospectEmail.touched && form.controls.prospectEmail.invalid) {
+          <small class="error">Enter a valid email.</small>
+        }
+      </div>
+      <div>
+        <label for="prospectPhone">Phone (optional)</label>
+        <input id="prospectPhone" type="tel" formControlName="prospectPhone" autocomplete="off" />
+      </div>
+    </div>
+    <label for="notes">Notes (optional)</label>
+    <textarea id="notes" rows="3" formControlName="notes" maxlength="1000"></textarea>
+  </fieldset>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  <div class="form-actions">
+    <a class="btn" routerLink="/tours">Cancel</a>
+    <button class="btn primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : id() ? 'Save changes' : 'Schedule tour' }}</button>
+  </div>
+</form>

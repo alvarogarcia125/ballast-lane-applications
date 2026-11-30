@@ -1,0 +1,5 @@
+fieldset { border: none; padding: 0; margin: 0 0 1.25rem; }
+legend { font-weight: 600; margin-bottom: .5rem; font-size: 1.05rem; }
+.row { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.picked { margin: .75rem 0 0; }
+.form-actions { display: flex; justify-content: flex-end; gap: .5rem; }

@@ -1,0 +1,31 @@
+<header class="page-head">
+  <div>
+    <h1>Check availability</h1>
+    <p class="muted small">Open tour slots, {{ zone }}. No account needed.</p>
+  </div>
+</header>
+
+<section class="card">
+  <div class="row">
+    <div>
+      <label for="property">Property</label>
+      <select id="property" [ngModel]="propertyId()" (ngModelChange)="propertyId.set($event); load()">
+        @for (p of properties(); track p.id) {
+          <option [ngValue]="p.id">{{ p.name }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label for="day">Date</label>
+      <input id="day" type="date" [min]="today" [ngModel]="date()" (ngModelChange)="date.set($event); load()" />
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  } @else if (loading()) {
+    <p class="muted">Loading…</p>
+  } @else {
+    <app-slot-picker [slots]="slots()" />
+  }
+</section>

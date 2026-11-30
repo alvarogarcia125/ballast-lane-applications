@@ -1,0 +1,15 @@
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.tour-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.tour { display: grid; grid-template-columns: 11rem 1fr auto; gap: 1rem; align-items: start; }
+.tour.final { opacity: .8; }
+.when, .what { display: flex; flex-direction: column; gap: .2rem; }
+.date { font-weight: 600; }
+.notes { font-style: italic; color: var(--muted); }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: flex-end; }
+.empty { text-align: center; }
+@media (max-width: 720px) {
+  .tour { grid-template-columns: 1fr; }
+  .side { align-items: flex-start; }
+  .actions { justify-content: flex-start; }
+}

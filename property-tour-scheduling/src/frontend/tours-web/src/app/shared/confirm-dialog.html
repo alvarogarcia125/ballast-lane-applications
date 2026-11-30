@@ -1,0 +1,8 @@
+<dialog #dialog (cancel)="cancelled.emit()" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">{{ title() }}</h2>
+  <p>{{ message() }}</p>
+  <div class="actions">
+    <button type="button" class="btn" (click)="cancelled.emit()">Keep it</button>
+    <button type="button" class="btn danger" (click)="confirmed.emit()">{{ confirmLabel() }}</button>
+  </div>
+</dialog>

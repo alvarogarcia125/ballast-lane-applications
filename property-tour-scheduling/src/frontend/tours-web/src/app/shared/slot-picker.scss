@@ -1,0 +1,9 @@
+.slots { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+.slot { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .6rem .5rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
+.slot:disabled { cursor: default; }
+.slot:not(:disabled):hover { border-color: var(--primary); }
+.slot.taken { background: var(--surface-muted); color: var(--muted); text-decoration: line-through; }
+.slot.selected { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.time { font-weight: 600; }
+.state { font-size: .75rem; }

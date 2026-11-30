@@ -1,0 +1,17 @@
+<header class="topbar">
+  <a class="brand" routerLink="/">Tour Scheduler</a>
+  <nav aria-label="Main">
+    <a routerLink="/availability" routerLinkActive="active">Availability</a>
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/tours" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">My tours</a>
+      <span class="who">{{ auth.user()?.fullName }}</span>
+      <button type="button" class="btn small" (click)="auth.logout()">Sign out</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Sign in</a>
+    }
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>

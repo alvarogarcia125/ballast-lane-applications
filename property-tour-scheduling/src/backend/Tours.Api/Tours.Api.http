@@ -1,0 +1,42 @@
+@tours = http://localhost:5080
+@identity = http://localhost:5090
+
+### Log in as the demo agent (copy accessToken into @token)
+POST {{identity}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "demo.agent@toursdemo.dev", "password": "Demo1234!" }
+
+###
+@token = paste-token-here
+
+### Public: properties and open slots
+GET {{tours}}/api/properties
+
+###
+GET {{tours}}/api/properties/1/slots?date=2030-01-08
+
+### My tours (optionally ?status=Scheduled)
+GET {{tours}}/api/tours
+Authorization: Bearer {{token}}
+
+### Schedule
+POST {{tours}}/api/tours
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "propertyId": 1,
+  "prospectName": "Jordan Smith",
+  "prospectEmail": "jordan@example.com",
+  "prospectPhone": "+1 555 0100",
+  "scheduledAt": "2030-01-08T10:00:00-05:00",
+  "notes": "Wants a ground-floor unit"
+}
+
+### Complete or cancel
+PATCH {{tours}}/api/tours/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "Completed" }
